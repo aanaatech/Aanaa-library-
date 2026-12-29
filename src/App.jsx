@@ -1,0 +1,46 @@
+import { useState } from 'react';
+import { Link, NavLink, Route, Routes } from 'react-router-dom';
+import {
+  ArrowRight, BookOpen, BrainCircuit, CheckCircle2, ChevronRight,
+  GraduationCap, LayoutDashboard, Library, Menu, Search, ShieldCheck,
+  Sparkles, Trophy, Users, X
+} from 'lucide-react';
+import { firebaseConfigured } from './firebase.js';
+
+const subjects = [
+  { name: 'Mathematics', grade: 'Grades 9–12', detail: 'Algebra, geometry, statistics and more', icon: '∑', color: 'mint' },
+  { name: 'Physics', grade: 'Grades 9–12', detail: 'Understand the world through science', icon: '⚛', color: 'blue' },
+  { name: 'Chemistry', grade: 'Grades 9–12', detail: 'Explore matter and chemical reactions', icon: '⚗', color: 'peach' },
+  { name: 'Biology', grade: 'Grades 9–12', detail: 'Discover life and living systems', icon: '♧', color: 'lavender' },
+  { name: 'English', grade: 'Grades 9–12', detail: 'Build confident communication skills', icon: 'Aa', color: 'yellow' },
+  { name: 'Economics', grade: 'Grades 9–12', detail: 'Learn how choices shape our world', icon: '◒', color: 'blue' }
+];
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  return <header className="header"><Link className="brand" to="/"><span className="brand-mark"><BookOpen size={21}/></span><span>Aanaa<span className="brand-light">Library</span></span></Link>
+    <button className="mobile-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
+    <nav className={open ? 'nav nav-open' : 'nav'}><a href="#subjects" onClick={() => setOpen(false)}>Explore</a><a href="#exams" onClick={() => setOpen(false)}>Entrance exams</a><a href="#about" onClick={() => setOpen(false)}>About</a><Link className="nav-login" to="/login" onClick={() => setOpen(false)}>Sign in</Link><Link className="button button-small" to="/login" onClick={() => setOpen(false)}>Get started <ArrowRight size={16}/></Link></nav>
+  </header>;
+}
+
+function Home() {
+  return <><section className="hero"><div className="hero-copy"><div className="eyebrow"><Sparkles size={14}/> YOUR LEARNING JOURNEY STARTS HERE</div><h1>Knowledge opens<br/> <span>every door.</span></h1><p className="hero-text">A better way to learn, practise and prepare. Explore trusted study resources and build the confidence to reach your goals.</p><div className="hero-actions"><Link className="button" to="/login">Start learning <ArrowRight size={17}/></Link><a className="text-link" href="#subjects">Explore subjects <ChevronRight size={17}/></a></div><div className="hero-proof"><div className="avatar-stack"><i>A</i><i>L</i><i>M</i><i>+</i></div><span><strong>Learn at your pace</strong><small>Resources for Grades 9–12</small></span></div></div><div className="hero-art"><div className="art-orbit orbit-one"></div><div className="art-orbit orbit-two"></div><div className="art-card art-main"><div className="art-card-top"><span className="live-dot"></span> YOUR NEXT CHAPTER</div><div className="book-illustration"><BookOpen size={76} strokeWidth={1.2}/></div><h3>Keep growing.</h3><p>One lesson at a time.</p><div className="progress-track"><span></span></div><small>Learning is a journey</small></div><div className="floating-note note-top"><BrainCircuit size={19}/><span><b>Think deeper</b><small>Understand concepts</small></span></div><div className="floating-note note-bottom"><Trophy size={20}/><span><b>Reach your goals</b><small>Prepare with confidence</small></span></div><div className="sparkle sparkle-a">✳</div><div className="sparkle sparkle-b">✦</div></div></section>
+  <section className="trust-strip"><div><GraduationCap/><span><b>Grades 9–12</b><small>School resources</small></span></div><div><Library/><span><b>Study library</b><small>Organized learning</small></span></div><div><ShieldCheck/><span><b>Student-first</b><small>Built for your success</small></span></div><div><BrainCircuit/><span><b>AI learning tools</b><small>Support when you need it</small></span></div></section>
+  <section className="section" id="subjects"><div className="section-heading"><div><div className="eyebrow">LEARN SOMETHING NEW</div><h2>Explore your subjects</h2><p>Find learning materials that make difficult ideas easier to understand.</p></div><Link className="text-link" to="/login">View learning library <ArrowRight size={16}/></Link></div><div className="subject-grid">{subjects.map((s) => <article className="subject-card" key={s.name}><div className={'subject-icon '+s.color}>{s.icon}</div><span className="subject-grade">{s.grade}</span><h3>{s.name}</h3><p>{s.detail}</p><Link to="/login" aria-label={'Explore '+s.name}><ArrowRight size={18}/></Link></article>)}</div></section>
+  <section className="exam-band" id="exams"><div className="exam-icon"><Trophy size={30}/></div><div><div className="eyebrow">YOUR NEXT BIG STEP</div><h2>Prepare for your university entrance exam.</h2><p>Practise with structured assessments and track your progress as you prepare.</p></div><Link className="button button-white" to="/login">Explore exam prep <ArrowRight size={16}/></Link></section>
+  <section className="section feature-section" id="about"><div className="feature-copy"><div className="eyebrow">MORE THAN A LIBRARY</div><h2>Learning should feel clear, focused and possible.</h2><p>Aanaa Library brings study resources, practice and learning support together in one welcoming place.</p><ul><li><CheckCircle2/> Organized resources for each grade</li><li><CheckCircle2/> Practice that builds understanding</li><li><CheckCircle2/> A focused space for your progress</li></ul></div><div className="feature-panel"><div className="panel-top"><span>YOUR LEARNING SPACE</span><span className="panel-pill">STUDENT</span></div><div className="panel-welcome">Welcome back, learner <span>✦</span></div><div className="panel-sub">Your next step is waiting.</div><div className="panel-stat-row"><div><BookOpen/><b>Study library</b><small>Explore resources</small></div><div><Trophy/><b>Exam practice</b><small>Build confidence</small></div></div><div className="panel-tip"><Sparkles size={17}/><span><b>Small steps matter</b><small>Make time for learning today.</small></span></div></div></section>
+  <footer className="footer"><Link className="brand" to="/"><span className="brand-mark"><BookOpen size={19}/></span><span>Aanaa<span className="brand-light">Library</span></span></Link><span>Learn with purpose. Grow with confidence.</span><small>© {new Date().getFullYear()} Aanaa Library</small></footer></>;
+}
+
+function Login() {
+  return <main className="auth-page"><div className="auth-card"><Link className="brand" to="/"><span className="brand-mark"><BookOpen size={20}/></span><span>Aanaa<span className="brand-light">Library</span></span></Link><div className="eyebrow auth-eyebrow">WELCOME TO YOUR LEARNING SPACE</div><h1>Sign in to continue.</h1><p>Access your study materials, practice and progress.</p><div className={firebaseConfigured ? 'config-status configured' : 'config-status'}><span></span>{firebaseConfigured ? 'Firebase configuration detected' : 'Firebase setup required before sign-in is enabled'}</div><label htmlFor="email">Email address</label><input id="email" type="email" placeholder="you@example.com" disabled/><label htmlFor="password">Password</label><input id="password" type="password" placeholder="Enter your password" disabled/><button className="button auth-submit" disabled>Sign in <ArrowRight size={17}/></button><p className="auth-note">Authentication will be enabled after Firebase project setup and security rules are configured.</p><Link className="back-link" to="/">← Back to home</Link></div></main>;
+}
+
+function Dashboard() {
+  return <main className="dashboard"><aside className="dash-sidebar"><Link className="brand" to="/"><span className="brand-mark"><BookOpen size={20}/></span><span>Aanaa<span className="brand-light">Library</span></span></Link><div className="dash-label">WORKSPACE</div><NavLink to="/dashboard"><LayoutDashboard/> Overview</NavLink><NavLink to="/dashboard"><Library/> My library</NavLink><NavLink to="/dashboard"><Trophy/> Exam practice</NavLink><NavLink to="/dashboard"><Users/> Study community</NavLink><div className="dash-bottom"><ShieldCheck/> Secure learning space</div></aside><section className="dash-content"><div className="dash-top"><div><div className="eyebrow">STUDENT WORKSPACE</div><h1>Your learning dashboard</h1></div><Link className="button button-small" to="/login">Sign in <ArrowRight size={15}/></Link></div><div className="setup-banner"><div><b>Your learning space is being prepared.</b><p>Connect Firebase and configure authentication to activate student accounts and personalized learning.</p></div><Sparkles/></div><h2>Explore your learning</h2><div className="subject-grid">{subjects.slice(0,4).map(s=><article className="subject-card" key={s.name}><div className={'subject-icon '+s.color}>{s.icon}</div><span className="subject-grade">{s.grade}</span><h3>{s.name}</h3><p>{s.detail}</p></article>)}</div></section></main>;
+}
+
+export default function App() {
+  return <><Header/><Routes><Route path="/" element={<Home/>}/><Route path="/login" element={<Login/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="*" element={<Home/>}/></Routes></>;
+}
