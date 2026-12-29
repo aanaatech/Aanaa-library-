@@ -9,7 +9,7 @@ import {
   createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged,
   signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile
 } from 'firebase/auth';
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { auth, db, firebaseConfigured } from './firebase.js';
 
 const subjects = [
@@ -100,10 +100,14 @@ function AuthPage({ user }) {
     setBusy(true); setError('');
     try {
       const result = await signInWithPopup(auth, new GoogleAuthProvider());
-      await setDoc(doc(db, 'users', result.user.uid), {
-        uid: result.user.uid, displayName: result.user.displayName || '',
-        email: result.user.email, role: 'student', lastLoginAt: serverTimestamp()
-      }, { merge: true });
+      const profileRef = doc(db, 'users', result.user.uid);
+      const profileSnapshot = await getDoc(profileRef);
+      if (!profileSnapshot.exists()) {
+        await setDoc(profileRef, {
+          uid: result.user.uid, displayName: result.user.displayName || '',
+          email: result.user.email, role: 'student', createdAt: serverTimestamp()
+        });
+      }
       navigate('/dashboard', { replace: true });
     } catch (err) { setError(friendlyError(err.code)); }
     finally { setBusy(false); }
